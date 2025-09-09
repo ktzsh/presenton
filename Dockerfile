@@ -59,7 +59,10 @@ COPY start.js LICENSE NOTICE ./
 COPY nginx.conf /etc/nginx/nginx.conf
 
 # Expose the port
-EXPOSE 80
+EXPOSE 7860
+
+# Create necessary directories
+VOLUME ["/app_data"]
 
 # Start the servers
 CMD ["node", "/app/start.js"]
